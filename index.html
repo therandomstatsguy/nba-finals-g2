@@ -1259,17 +1259,23 @@ function renderModal(){
   let h=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">`;
   h+=`<div class="modal-box" onclick="event.stopPropagation()">`;
 
-  // Top: info with gradient (no photo, no logo, no odds)
+  // Top: photo + info with gradient
   h+=`<div class="modal-top" style="background:linear-gradient(135deg,${pc},${pc}88,var(--bg0))">`;
-  h+=`<div class="modal-top-info" style="flex:1">`;
+  h+=`<div class="modal-top-photo">`;
+  if(pd.photo)h+=`<img src="${pd.photo}" alt="">`;
+  else h+=`<div class="modal-top-photo-ph" style="background:${pc};color:#fff">${pd.pos}</div>`;
+  h+=`</div>`;
+  h+=`<div class="modal-top-info">`;
   h+=`<button class="modal-close-btn" onclick="closeModal()">CLOSE &times;</button>`;
   h+=`<div class="modal-name">${pn}</div>`;
   h+=`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">`;
   h+=`<div class="modal-team-badge" style="background:${pc};color:${teamTxt(team)};border:1px solid rgba(255,255,255,.2)">`;
+  if(logoUrl)h+=`<img src="${logoUrl}" alt="">`;
   h+=`${shortName(team)}</div>`;
   h+=`<div class="modal-pos">${pd.pos}</div>`;
   h+=pd.starter?`<div class="modal-starter">Starter</div>`:`<div class="modal-bench">Bench</div>`;
   h+=`</div>`;
+  if(oddsHtml)h+=oddsHtml;
   h+=`</div></div>`;
 
   // Scorecards row — team colour themed
